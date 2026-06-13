@@ -42,11 +42,13 @@
    npm run dev
    ```
 
-## 🔒 Security Note
+## 🔒 Security & Production Deployment
 
-CodePresenter Studio is a purely **frontend** application. All AI parsing and video generation happen either on the client side or via direct API calls from the browser.
-**Important for Production Deployment:** Because environment variables like `VITE_OPENROUTER_API_KEY` and `VITE_GITHUB_TOKEN` are exposed to the client in Vite, deploying this app to a public URL as-is will expose your API keys. 
-To securely host this in production, you must set up a backend proxy server (e.g., Node.js/Express or Vercel Serverless Functions) to handle the GitHub and OpenRouter API calls, securely keeping the keys hidden from the frontend.
+CodePresenter Studio is production-ready and built with security in mind.
+
+To prevent exposing sensitive API credentials in the client-side browser, the application uses a secure Serverless Function proxy located in /api/generate.js.
+
+When deploying to Vercel, simply add your API keys as Environment Variables (OPENROUTER_API_KEY) in your Vercel Dashboard. The frontend will safely query your local serverless endpoint without ever exposing your private keys to the public.
 
 ## 🎨 Design System
 
