@@ -1,0 +1,235 @@
+@import "tailwindcss";
+
+:root {
+  /* Dynamic Root Font Size for Perfect Scaling */
+  --base-size: 16px;
+  
+  /* Creative Dark Theme */
+  --bg: #0a0a0f;           /* Very dark blue-black */
+  --bg-panel: #12121a;     /* Slightly lighter dark for panels */
+  --text: #a1a1aa;         /* zinc-400 */
+  --text-h: #f4f4f5;       /* zinc-100 */
+  --border: rgba(255, 255, 255, 0.08);
+  --accent: #f97316;       /* Orange fluo */
+  --accent-text: #ffffff;
+  --accent-secondary: #06b6d4; /* Cyan fluo for gradients */
+  --code-bg: #181824;
+
+  --sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+
+  font-family: var(--sans);
+  color: var(--text);
+  background-color: var(--bg);
+  
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Base Scaling Mechanism */
+html {
+  font-size: var(--base-size);
+}
+html.text-size-large { --base-size: 20px; }
+html.text-size-xl { --base-size: 24px; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--bg);
+  overflow: hidden;
+}
+
+#root {
+  width: 100vw;
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  text-align: left;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--sans);
+  font-weight: 700;
+  color: var(--text-h);
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+p {
+  margin: 0;
+  color: var(--text);
+}
+
+/* Clean Glassmorphism & UI Components */
+.panel {
+  background: rgba(18, 18, 26, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+}
+
+.glass-slide-card {
+  background: rgba(18, 18, 26, 0.75);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.1);
+}
+
+/* INTERACTIVE 3D/4D BUTTONS */
+.btn-3d {
+  position: relative;
+  background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(0,0,0,0.2));
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.1);
+  box-shadow: 
+    0 4px 6px rgba(0,0,0,0.3), 
+    inset 0 1px 0 rgba(255,255,255,0.15), 
+    inset 0 -1px 0 rgba(0,0,0,0.4);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  color: var(--text-h);
+  cursor: pointer;
+}
+.btn-3d:hover {
+  background: linear-gradient(135deg, rgba(255,255,255,0.15), rgba(0,0,0,0.1));
+  box-shadow: 
+    0 8px 16px rgba(0,0,0,0.4), 
+    0 0 15px rgba(6,182,212,0.15),
+    inset 0 1px 0 rgba(255,255,255,0.25);
+  transform: translateY(-2px);
+  border-color: rgba(6,182,212,0.3);
+}
+.btn-3d:active {
+  box-shadow: 
+    0 2px 4px rgba(0,0,0,0.4), 
+    inset 0 2px 6px rgba(0,0,0,0.6);
+  transform: translateY(1px) scale(0.96);
+  border-color: rgba(255,255,255,0.05);
+}
+
+.btn-3d-primary {
+  position: relative;
+  background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+  border: 1px solid rgba(255,255,255,0.2);
+  box-shadow: 
+    0 4px 10px rgba(249,115,22,0.4), 
+    inset 0 2px 0 rgba(255,255,255,0.3), 
+    inset 0 -2px 0 rgba(0,0,0,0.2);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  color: #fff;
+  cursor: pointer;
+}
+.btn-3d-primary:hover {
+  background: linear-gradient(135deg, #fb923c, #22d3ee); /* Lighter hover state */
+  box-shadow: 
+    0 8px 20px rgba(249,115,22,0.6), 
+    0 0 25px rgba(6,182,212,0.4),
+    inset 0 2px 0 rgba(255,255,255,0.4);
+  transform: translateY(-2px);
+}
+.btn-3d-primary:active {
+  box-shadow: 
+    0 2px 5px rgba(249,115,22,0.3), 
+    inset 0 4px 8px rgba(0,0,0,0.4);
+  transform: translateY(1px) scale(0.96);
+}
+.btn-3d-primary:disabled, .btn-3d:disabled {
+  opacity: 0.5;
+  pointer-events: none;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Utilities */
+.scrollbar-none::-webkit-scrollbar { display: none; }
+.scrollbar-none { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Elegant Custom Scrollbar */
+.custom-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.custom-scroll::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 10px;
+}
+.custom-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+}
+.custom-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(249, 115, 22, 0.5); /* Orange hover */
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   OPTIONS D'ACCESSIBILITÉ GLOBALES (A11y)
+   ───────────────────────────────────────────────────────────────────────────── */
+
+/* 1. Police pour Dyslexiques */
+.dyslexia-font,
+.dyslexia-font *,
+.dyslexia-font h1,
+.dyslexia-font h2,
+.dyslexia-font h3,
+.dyslexia-font p,
+.dyslexia-font span,
+.dyslexia-font button {
+  font-family: 'Comic Sans MS', 'Courier New', sans-serif !important;
+  letter-spacing: 0.05em !important;
+  word-spacing: 0.1em !important;
+  line-height: 1.6 !important;
+}
+
+/* 2. Mode Contraste Élevé (Jaune et Blanc sur Noir pur) */
+html.high-contrast {
+  --bg: #000000 !important;
+  --bg-panel: #000000 !important;
+  --text: #ffffff !important;
+  --text-h: #ffff00 !important;
+  --border: #ffffff !important;
+  --accent: #ffff00 !important;
+  --accent-text: #000000 !important;
+  --code-bg: #000000 !important;
+}
+
+html.high-contrast * {
+  background-color: transparent !important;
+  color: inherit;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+html.high-contrast body, html.high-contrast #root {
+  background-color: #000000 !important;
+}
+
+html.high-contrast .panel {
+  background: #000000 !important;
+  border-color: #ffffff !important;
+}
+
+html.high-contrast button {
+  border: 2px solid #ffffff !important;
+  background-color: #000000 !important;
+  color: #ffffff !important;
+}
+
+html.high-contrast button:hover {
+  background-color: #ffff00 !important;
+  color: #000000 !important;
+  border-color: #ffff00 !important;
+}
+
+html.high-contrast .slide-bg {
+  display: none !important;
+}
